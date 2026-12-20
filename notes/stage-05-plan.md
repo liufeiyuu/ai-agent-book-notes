@@ -7,7 +7,7 @@ updated: 2026-12-20
 
 # Stage 5 学习计划：Python 视频入门与项目衔接
 
-> Stage 5 进行中。Mosh 三部 Python 入门视频均已看完，Corey FastAPI 第一集已学完，第二集进行中。完成记录和接续位置见[执行进度](#执行进度)。
+> Stage 5 进行中。Mosh 三部 Python 入门视频均已看完，Corey FastAPI 前两集已学完。完成记录和接续位置见[执行进度](#执行进度)。
 
 ## 已采用的路线与投入估算
 
@@ -150,7 +150,7 @@ updated: 2026-12-20
 
 | 项目 | 当前记录 |
 | --- | --- |
-| 状态 | Stage 5 进行中。[Corey 第一集](https://www.youtube.com/watch?v=7AMjmCTumuo)已学完，练习验证通过。第二集已开始，当前学习用 Jinja2 渲染文章列表。C1 已收尾，旧 C2 证据见下方 |
+| 状态 | Stage 5 进行中。Corey [第一集](https://www.youtube.com/watch?v=7AMjmCTumuo)和[第二集](https://www.youtube.com/watch?v=G4NIB9Rx9Qs)已学完，助手已完成并验证两集练习。C1 已收尾，旧 C2 证据见下方 |
 | 仓库组织 | 按 2026-11-09 确认的[仓库组织约定](#仓库组织约定2026-11-09)，Corey 博客项目于 2026-12-20 建仓并转为公开，源码见 [fastapi-blog](https://github.com/liufeiyuu/fastapi-blog)，学习进度继续在此维护 |
 | 前置证据 | [Stage 4 已按约定范围完成](./stage-04-plan.md#执行进度)，直接引用异步、工具边界与评测理解，不重做 |
 | 资料阅读 | 学习者于 2026-11-10 确认学完 Mosh 一小时版，2026-11-16 确认完整看完两小时版，2026-12-20 确认完整看完[六小时版](https://www.youtube.com/watch?v=_uQrJ0TkZlc)。C1 核心关系已获确认，C2 相关官方资料与旧 CLI 的理解反馈单独记录 |
@@ -159,7 +159,7 @@ updated: 2026-12-20
 | 实验与模型调用 | C1 创建虚拟环境 1 次、入口成功 2 次；C2 规则修改前后各成功运行入口 1 次，旧 CLI 累计入口成功 4 次；另有环境探测、函数检查、导入及预期错误对照，不将其算成真实工具调用。未安装或运行 pytest，未运行异步实验。C1 由 venv 引导自带 pip，C2 无新增依赖；真实 LLM、Embedding、Judge、脚本模型及 MCP 实验调用均为 0 |
 | 实际投入 | 6–9 小时为计划学习量，C1 为 0.5–1 小时、C2 为 1–1.5 小时，均不是实际已用时间。C1 仅有命令组 2026-10-23 09:18:47.876–09:18:50.140（Asia/Shanghai）约 2.264 秒的记录，其余未完整计时。C2 本轮已核实的助手准备与验证区间为同日 09:41:31–09:46:58，5 分 27 秒，包含计划/资料核对、实现、注释与检查；后续归档和学习者阅读未完整计时。前期计划整理与 C1 缺失时段不重置，累计投入仍无法完整核实；不计聊天等待，不迁移其他课程累计。三部 Mosh 视频均未提供实际学习用时，视频时长不计入实际投入 |
 | 待解决问题 | 旧 C2 的理解和 C3–C6 尚未完成的能力可结合 Corey 项目补足，无需重做 CLI。学习投入按实际记录校准，后续项目的版本与 CopilotKit 旧视频适配在进入相应项目时核对 |
-| 唯一下一步 | 看 [Corey 第二集](https://www.youtube.com/watch?v=G4NIB9Rx9Qs)开头到约 11 分钟，对照本地首页，观察 `posts` 如何从 `home()` 传给模板并生成两篇文章 |
+| 唯一下一步 | 看 [Corey 第三集](https://www.youtube.com/watch?v=WRjXIA5pMtk)，学习路径参数、校验与错误处理 |
 
 ### C1 环境检查、最小入口与首轮带读（2026-10-23）
 
@@ -286,10 +286,12 @@ updated: 2026-12-20
 - 助手复用本地开发服务，把 `main.py` 中的“京都散步”改为“京都鸭川散步”。修改前后两次请求 `GET /api/posts` 均返回 200，JSON 中的 `title` 随之更新。
 - 助手按第一集源码补齐两篇旅行文章和 HTML 页面，更新了本地运行说明。实测 `/` 和 `/posts` 均显示第一篇文章的新标题，`/api/posts` 返回两篇文章，`/docs` 和 `/openapi.json` 可访问，接口文档只列出 `GET /api/posts`。这 5 次请求均返回 200。本轮实验未调用模型。[第一集代码和运行说明 `cd1ca12`](https://github.com/liufeiyuu/fastapi-blog/commit/cd1ca12eb78692787162f52e9a31618cd6a9a462) 已推送至 `main`，远端提交号已核对。
 
-### Corey FastAPI 第二集开始（2026-12-20）
+### Corey FastAPI 第二集已学完（2026-12-20）
 
-- 学习者要求直接进入第二集，尚未反馈观看进度或理解情况，实际用时未知。
-- 助手参照[第二集源码](https://github.com/CoreyMSchafer/FastAPI-Full-Course/tree/c44eb650eceaeb163e79c99dd2f6337ad6fd8870)，在本地准备了前 11 分钟的示例。`main.py` 的 `home()` 用 `context={"posts": posts}` 传入文章列表，`templates/home.html` 用 `for` 循环输出标题和正文。第二集代码尚未提交。
-- 助手实测 `/`、`/posts` 与 `/api/posts` 均返回 200。两个页面的标题和正文与 JSON 中的两篇文章一致，OpenAPI 只列出 `GET /api/posts`。本轮实验未调用模型。
+- 学习者确认已学完第二集，其他内容基本清楚，要求补讲静态资源并由助手完成剩余练习。实际学习用时未知。
+- 助手参照[第二集源码](https://github.com/CoreyMSchafer/FastAPI-Full-Course/tree/c44eb650eceaeb163e79c99dd2f6337ad6fd8870)，在本地准备了前 11 分钟的示例。`main.py` 的 `home()` 用 `context={"posts": posts}` 传入文章列表，`templates/home.html` 用 `for` 循环输出标题和正文。
+- 助手实测 `/`、`/posts` 与 `/api/posts` 均返回 200。两个页面的标题和正文与 JSON 中的两篇文章一致，OpenAPI 只列出 `GET /api/posts`。
+- 助手补齐模板继承、动态标题、命名路由、Bootstrap 样式、主题切换和本地静态资源，项目本地提交 `eca12f4`。浏览器验证了桌面和窄屏布局、导航及主题切换。页面引用的 8 个静态资源均返回 200，内容与本地文件一致。本轮实验未调用模型。
+- [静态资源](https://www.youtube.com/watch?v=G4NIB9Rx9Qs&t=1446s)补讲以头像为例。`templates/home.html` 通过 `url_for` 生成地址，浏览器另发请求，`main.py` 挂载的 `StaticFiles` 从磁盘返回图片。实测头像返回 200，缺失文件返回 404。独立示例把网址前缀换成 `/assets`，保留目录和路由名，仍能取到同一张图片。
 
 暂停或阶段结束时，将实际证据、双方贡献、用时、调用及唯一下一步写回本节；其他文件通过链接引用。
