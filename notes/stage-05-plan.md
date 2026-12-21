@@ -2,12 +2,12 @@
 title: Stage 5 学习计划：Python 视频入门与项目衔接
 type: plan
 status: in_progress
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Stage 5 学习计划：Python 视频入门与项目衔接
 
-> Stage 5 进行中。Mosh 三部 Python 入门视频均已看完，Corey FastAPI 前两集已学完，第三集进行中。完成记录和接续位置见[执行进度](#执行进度)。
+> Stage 5 进行中。Mosh 三部 Python 入门视频均已看完，Corey FastAPI 前三集已学完，第四集进行中。完成记录和接续位置见[执行进度](#执行进度)。
 
 ## 已采用的路线与投入估算
 
@@ -150,7 +150,7 @@ updated: 2026-12-20
 
 | 项目 | 当前记录 |
 | --- | --- |
-| 状态 | Stage 5 进行中。Corey [第一集](https://www.youtube.com/watch?v=7AMjmCTumuo)和[第二集](https://www.youtube.com/watch?v=G4NIB9Rx9Qs)已学完，助手已完成并验证两集练习。第三集从按 ID 查询游记开始。C1 已收尾，旧 C2 证据见下方 |
+| 状态 | Stage 5 进行中。学习者已学完 Corey [第一集](https://www.youtube.com/watch?v=7AMjmCTumuo)、[第二集](https://www.youtube.com/watch?v=G4NIB9Rx9Qs)和[第三集](https://www.youtube.com/watch?v=WRjXIA5pMtk)。助手已验证并推送前三集代码，第四集从 Pydantic 响应模型开始。C1 已收尾，旧 C2 证据见下方 |
 | 仓库组织 | 按 2026-11-09 确认的[仓库组织约定](#仓库组织约定2026-11-09)，Corey 博客项目于 2026-12-20 建仓并转为公开，源码见 [fastapi-blog](https://github.com/liufeiyuu/fastapi-blog)，学习进度继续在此维护 |
 | 前置证据 | [Stage 4 已按约定范围完成](./stage-04-plan.md#执行进度)，直接引用异步、工具边界与评测理解，不重做 |
 | 资料阅读 | 学习者于 2026-11-10 确认学完 Mosh 一小时版，2026-11-16 确认完整看完两小时版，2026-12-20 确认完整看完[六小时版](https://www.youtube.com/watch?v=_uQrJ0TkZlc)。C1 核心关系已获确认，C2 相关官方资料与旧 CLI 的理解反馈单独记录 |
@@ -159,7 +159,7 @@ updated: 2026-12-20
 | 实验与模型调用 | C1 创建虚拟环境 1 次、入口成功 2 次；C2 规则修改前后各成功运行入口 1 次，旧 CLI 累计入口成功 4 次；另有环境探测、函数检查、导入及预期错误对照，不将其算成真实工具调用。未安装或运行 pytest，未运行异步实验。C1 由 venv 引导自带 pip，C2 无新增依赖；真实 LLM、Embedding、Judge、脚本模型及 MCP 实验调用均为 0 |
 | 实际投入 | 6–9 小时为计划学习量，C1 为 0.5–1 小时、C2 为 1–1.5 小时，均不是实际已用时间。C1 仅有命令组 2026-10-23 09:18:47.876–09:18:50.140（Asia/Shanghai）约 2.264 秒的记录，其余未完整计时。C2 本轮已核实的助手准备与验证区间为同日 09:41:31–09:46:58，5 分 27 秒，包含计划/资料核对、实现、注释与检查；后续归档和学习者阅读未完整计时。前期计划整理与 C1 缺失时段不重置，累计投入仍无法完整核实；不计聊天等待，不迁移其他课程累计。三部 Mosh 视频均未提供实际学习用时，视频时长不计入实际投入 |
 | 待解决问题 | 旧 C2 的理解和 C3–C6 尚未完成的能力可结合 Corey 项目补足，无需重做 CLI。学习投入按实际记录校准，后续项目的版本与 CopilotKit 旧视频适配在进入相应项目时核对 |
-| 唯一下一步 | 看 [Corey 第三集](https://www.youtube.com/watch?v=WRjXIA5pMtk)开头到 12:11，对照本地接口，区分 200、404 和 422 各自在哪里产生 |
+| 唯一下一步 | 看 [Corey 第四集](https://www.youtube.com/watch?v=9GHxnttXxrA)开头到 12:45，在本地 `/docs` 对比两条 GET 接口的 200 示例，观察同一个 `PostResponse` 如何表示单篇游记和列表中的每一项 |
 
 ### C1 环境检查、最小入口与首轮带读（2026-10-23）
 
@@ -296,8 +296,20 @@ updated: 2026-12-20
 
 ### Corey FastAPI 第三集开始（2026-12-20）
 
-- 学习者要求开始第三集，观看进度、理解反馈和实际学习用时待记录。
-- 助手参照[第三集源码](https://github.com/CoreyMSchafer/FastAPI-Full-Course/blob/d97136e799bf07259abf83dec11f5416ccfedfe7/main.py)在本地准备了前 12 分钟的示例。停在 `main.py` 的 `get_post(post_id: int)`，第三集改动尚未提交。
+- 学习者要求开始第三集，从按 ID 查询一篇游记接续。
+- 助手参照[第三集源码](https://github.com/CoreyMSchafer/FastAPI-Full-Course/blob/d97136e799bf07259abf83dec11f5416ccfedfe7/main.py)在本地准备了前 12 分钟的示例。当时的带读停点是 `main.py` 的 `get_post(post_id: int)`。
 - 实测 `GET /api/posts/{post_id}`。传 `1`、`2` 均返回 200，分别与列表里的两篇游记一致。传 `999` 时，函数查不到文章，抛出 404。传 `abc` 时，FastAPI 返回 422，错误定位到路径参数 `post_id`。OpenAPI 将其声明为必填整数。本轮实验未调用模型。
+
+### Corey FastAPI 第三集已学完（2026-12-21）
+
+- 学习者确认第三集已学完，基本没有疑问，委托助手补齐代码并推送。学习者实际用时未知。
+- 助手完成[第三集代码和运行说明 `69e2108`](https://github.com/liufeiyuu/fastapi-blog/commit/69e210850ee178c71db6ae2e3cf189a85ab01e23)，已核对远端 `main` 提交号。网页和 API 共用 `get_post_or_404()`。实测两种入口用 `1` 和 `2` 均返回 200，用 `999` 返回 404，用 `abc` 返回 422。网页显示中文提示，API 保留 JSON 错误详情。
+- 浏览器实测点击标题进入《奈良的清晨》、打开并取消删除预览、从 404 页面返回列表。按本集范围，编辑和删除仅展示界面。
+
+### Corey FastAPI 第四集开始（2026-12-21）
+
+- 助手对照[第四集源码](https://github.com/CoreyMSchafer/FastAPI-Full-Course/tree/b141ab03e207716803c17cf633f364c9d8f2e403)，在本地准备了前 12 分 45 秒的示例，尚未提交。`schemas.py` 定义 `PostBase`、`PostCreate` 和 `PostResponse`。停在 `main.py` 两个 GET 接口的 `response_model`，下一段才开始写 POST。
+- 第三集的两个 200 响应在 OpenAPI 中均为 `{}`。加上响应模型后，助手实测列表和单篇请求均成功，浏览器文档显示同样的五个字段，列表最外层多一对方括号。独立进程验证了额外字段会被过滤，缺少必填的 `title` 会触发 `ResponseValidationError`。
+- 学习者尚未反馈第四集的观看进度和理解情况。本轮双方用时未完整计时，项目实验未调用模型。下一步见上表。
 
 暂停或阶段结束时，将实际证据、双方贡献、用时、调用及唯一下一步写回本节；其他文件通过链接引用。
