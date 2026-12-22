@@ -2,12 +2,12 @@
 title: Stage 5 学习计划：Python 视频入门与项目衔接
 type: plan
 status: in_progress
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # Stage 5 学习计划：Python 视频入门与项目衔接
 
-> Stage 5 进行中。Mosh 三部 Python 入门视频均已看完，Corey FastAPI 前三集已学完，第四集进行中。完成记录和接续位置见[执行进度](#执行进度)。
+> Stage 5 进行中。Mosh 三部 Python 入门视频均已看完，Corey FastAPI 前四集已学完，第五集进行中。完成记录和接续位置见[执行进度](#执行进度)。
 
 ## 已采用的路线与投入估算
 
@@ -150,7 +150,7 @@ updated: 2026-12-21
 
 | 项目 | 当前记录 |
 | --- | --- |
-| 状态 | Stage 5 进行中。学习者已学完 Corey [第一集](https://www.youtube.com/watch?v=7AMjmCTumuo)、[第二集](https://www.youtube.com/watch?v=G4NIB9Rx9Qs)和[第三集](https://www.youtube.com/watch?v=WRjXIA5pMtk)。助手已验证并推送前三集代码，第四集从 Pydantic 响应模型开始。C1 已收尾，旧 C2 证据见下方 |
+| 状态 | Stage 5 进行中。学习者已学完 Corey [第一集](https://www.youtube.com/watch?v=7AMjmCTumuo)、[第二集](https://www.youtube.com/watch?v=G4NIB9Rx9Qs)、[第三集](https://www.youtube.com/watch?v=WRjXIA5pMtk)和[第四集](https://www.youtube.com/watch?v=9GHxnttXxrA)。助手已验证并推送前四集代码，第五集从 SQLite 和 SQLAlchemy 的作者与游记关系开始。C1 已收尾，旧 C2 证据见下方 |
 | 仓库组织 | 按 2026-11-09 确认的[仓库组织约定](#仓库组织约定2026-11-09)，Corey 博客项目于 2026-12-20 建仓并转为公开，源码见 [fastapi-blog](https://github.com/liufeiyuu/fastapi-blog)，学习进度继续在此维护 |
 | 前置证据 | [Stage 4 已按约定范围完成](./stage-04-plan.md#执行进度)，直接引用异步、工具边界与评测理解，不重做 |
 | 资料阅读 | 学习者于 2026-11-10 确认学完 Mosh 一小时版，2026-11-16 确认完整看完两小时版，2026-12-20 确认完整看完[六小时版](https://www.youtube.com/watch?v=_uQrJ0TkZlc)。C1 核心关系已获确认，C2 相关官方资料与旧 CLI 的理解反馈单独记录 |
@@ -159,7 +159,7 @@ updated: 2026-12-21
 | 实验与模型调用 | C1 创建虚拟环境 1 次、入口成功 2 次；C2 规则修改前后各成功运行入口 1 次，旧 CLI 累计入口成功 4 次；另有环境探测、函数检查、导入及预期错误对照，不将其算成真实工具调用。未安装或运行 pytest，未运行异步实验。C1 由 venv 引导自带 pip，C2 无新增依赖；真实 LLM、Embedding、Judge、脚本模型及 MCP 实验调用均为 0 |
 | 实际投入 | 6–9 小时为计划学习量，C1 为 0.5–1 小时、C2 为 1–1.5 小时，均不是实际已用时间。C1 仅有命令组 2026-10-23 09:18:47.876–09:18:50.140（Asia/Shanghai）约 2.264 秒的记录，其余未完整计时。C2 本轮已核实的助手准备与验证区间为同日 09:41:31–09:46:58，5 分 27 秒，包含计划/资料核对、实现、注释与检查；后续归档和学习者阅读未完整计时。前期计划整理与 C1 缺失时段不重置，累计投入仍无法完整核实；不计聊天等待，不迁移其他课程累计。三部 Mosh 视频均未提供实际学习用时，视频时长不计入实际投入 |
 | 待解决问题 | 旧 C2 的理解和 C3–C6 尚未完成的能力可结合 Corey 项目补足，无需重做 CLI。学习投入按实际记录校准，后续项目的版本与 CopilotKit 旧视频适配在进入相应项目时核对 |
-| 唯一下一步 | 看 [Corey 第四集](https://www.youtube.com/watch?v=9GHxnttXxrA)开头到 12:45，在本地 `/docs` 对比两条 GET 接口的 200 示例，观察同一个 `PostResponse` 如何表示单篇游记和列表中的每一项 |
+| 唯一下一步 | 看 [Corey 第五集](https://www.youtube.com/watch?v=NvOV3ig2tGY)开头到 13:10，对照本地 `models.py`，看两篇游记如何通过同一个 `user_id` 关联到一位作者 |
 
 ### C1 环境检查、最小入口与首轮带读（2026-10-23）
 
@@ -308,8 +308,20 @@ updated: 2026-12-21
 
 ### Corey FastAPI 第四集开始（2026-12-21）
 
-- 助手对照[第四集源码](https://github.com/CoreyMSchafer/FastAPI-Full-Course/tree/b141ab03e207716803c17cf633f364c9d8f2e403)，在本地准备了前 12 分 45 秒的示例，尚未提交。`schemas.py` 定义 `PostBase`、`PostCreate` 和 `PostResponse`。停在 `main.py` 两个 GET 接口的 `response_model`，下一段才开始写 POST。
+- 助手对照[第四集源码](https://github.com/CoreyMSchafer/FastAPI-Full-Course/tree/b141ab03e207716803c17cf633f364c9d8f2e403)，在本地准备了前 12 分 45 秒的示例。`schemas.py` 定义 `PostBase`、`PostCreate` 和 `PostResponse`。当时的带读停点是 `main.py` 两个 GET 接口的 `response_model`。
 - 第三集的两个 200 响应在 OpenAPI 中均为 `{}`。加上响应模型后，助手实测列表和单篇请求均成功，浏览器文档显示同样的五个字段，列表最外层多一对方括号。独立进程验证了额外字段会被过滤，缺少必填的 `title` 会触发 `ResponseValidationError`。
-- 学习者尚未反馈第四集的观看进度和理解情况。本轮双方用时未完整计时，项目实验未调用模型。下一步见上表。
+- 本轮双方用时未完整计时，项目实验未调用模型。
+
+### Corey FastAPI 第四集已学完（2026-12-22）
+
+- 学习者确认第四集已学完，基本没有疑问，委托助手补齐代码并推送。学习者实际用时未知。
+- 助手完成[第四集代码和运行说明 `6747a50`](https://github.com/liufeiyuu/fastapi-blog/commit/6747a50647a7cefb28f5b78aa134e2c926a59771)，已核对远端 `main` 提交号。新增 `POST /api/posts`，用 `PostCreate` 校验输入，服务端生成 ID 和当天日期，按 `PostResponse` 返回结果。新游记没有封面时，页面只显示文字和作者信息。
+- 本地 OpenAPI 已声明创建请求及 201、422 响应。独立进程用 TestClient 创建《宇治河畔》返回 201，列表和详情均能查到。空标题、标题或作者超长、缺少正文均返回 422，未写入列表。此时游记仍保存在内存中。
+
+### Corey FastAPI 第五集开始（2026-12-22）
+
+- 助手对照[第五集源码](https://github.com/CoreyMSchafer/FastAPI-Full-Course/tree/09fc1010fb59688a68afce55e2f15f26b7114699)在本地准备了 SQLAlchemy 2.0.45、`database.py` 和 `models.py`，尚未提交。停在 `User.posts` 与 `Post.author` 的一对多关系。网页和接口仍使用第四集的内存列表。
+- 助手在临时 SQLite 数据库建表并写入小林的《京都鸭川散步》和《宇治河畔》。关闭连接后重新查询，两篇的 `user_id` 都是 1，`user.posts` 能查到两篇，`post.author` 能反查到小林。临时数据库已清理。
+- 学习者尚未反馈第五集观看进度和理解情况。助手本轮用时未完整计时，项目实验未调用模型。下一步见上表。
 
 暂停或阶段结束时，将实际证据、双方贡献、用时、调用及唯一下一步写回本节；其他文件通过链接引用。
