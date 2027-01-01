@@ -7,7 +7,7 @@ updated: 2027-01-01
 
 # Stage 5 学习计划：Python 视频入门与项目衔接
 
-> Stage 5 进行中。Mosh 三部 Python 入门视频均已看完，Corey FastAPI 前五集已学完，第六集进行中。完成记录和接续位置见[执行进度](#执行进度)。
+> Stage 5 进行中。Mosh 三部 Python 入门视频均已看完，Corey FastAPI 前六集已学完，第七集进行中。完成记录和接续位置见[执行进度](#执行进度)。
 
 ## 已采用的路线与投入估算
 
@@ -131,7 +131,7 @@ updated: 2027-01-01
 | 环境与入口 | 有可复现运行命令，学习者能对应解释器、依赖、模块与入口 | 已按范围完成：C1 助手运行证据与 2026-10-23 学习者“关系基本清楚”的确认具备；不扩记为学习者亲跑 |
 | 数据主线与一条改动 | 选定视频项目或旧 CLI 具备真实输入输出；完成一条规则修改并核对结果，学习者理解读取→校验→处理→输出及改动影响，双方实际贡献分别记录 | 旧 C2 固定内存输入、筛选汇总与规则修改已由助手验证；学习者理解待确认。后续可用视频项目补足证据，不记为整项完成 |
 | 错误与测试 | 正常、非法输入及执行失败有必要验证；学习者结合 traceback 和关键断言理解失败位置及检查边界 | C2 已有必要检查和缺字段 KeyError 对照；C4/C5 的错误处理与测试带学尚未开始 |
-| 必要异步 | 受控假工具成功与超时或取消实际运行，学习者理解等待、任务、清理和最终状态 | 未开始 |
+| 必要异步 | 受控假工具成功与超时或取消实际运行，学习者理解等待、任务、清理和最终状态 | 第七集已验证数据库等待时可处理其他请求，超时或取消与理解反馈待补 |
 
 四项按范围满足即收尾，不要求独立从零实现或通读 Python 教程。助手实现、助手验证、学习者实际操作和理解反馈分别记载；学习者未亲跑的内容不写成其亲跑，理解完成也不冒充独立编码能力。
 
@@ -150,16 +150,16 @@ updated: 2027-01-01
 
 | 项目 | 当前记录 |
 | --- | --- |
-| 状态 | Stage 5 进行中。学习者已学完 Corey [第一集](https://www.youtube.com/watch?v=7AMjmCTumuo)、[第二集](https://www.youtube.com/watch?v=G4NIB9Rx9Qs)、[第三集](https://www.youtube.com/watch?v=WRjXIA5pMtk)、[第四集](https://www.youtube.com/watch?v=9GHxnttXxrA)和[第五集](https://www.youtube.com/watch?v=NvOV3ig2tGY)。助手已验证并推送前五集代码。学习者已听完[第六集](https://www.youtube.com/watch?v=VyoGAoxQhxM)，正在回顾更新与删除。C1 已收尾，旧 C2 证据见下方 |
+| 状态 | Stage 5 进行中。学习者已学完 Corey [第一集](https://www.youtube.com/watch?v=7AMjmCTumuo)、[第二集](https://www.youtube.com/watch?v=G4NIB9Rx9Qs)、[第三集](https://www.youtube.com/watch?v=WRjXIA5pMtk)、[第四集](https://www.youtube.com/watch?v=9GHxnttXxrA)、[第五集](https://www.youtube.com/watch?v=NvOV3ig2tGY)和[第六集](https://www.youtube.com/watch?v=VyoGAoxQhxM)。助手已验证并推送前六集代码，第七集从异步查询游记列表开始。C1 已收尾，旧 C2 证据见下方 |
 | 仓库组织 | 按 2026-11-09 确认的[仓库组织约定](#仓库组织约定2026-11-09)，Corey 博客项目于 2026-12-20 建仓并转为公开，源码见 [fastapi-blog](https://github.com/liufeiyuu/fastapi-blog)，学习进度继续在此维护 |
 | 前置证据 | [Stage 4 已按约定范围完成](./stage-04-plan.md#执行进度)，直接引用异步、工具边界与评测理解，不重做 |
 | 资料阅读 | 学习者于 2026-11-10 确认学完 Mosh 一小时版，2026-11-16 确认完整看完两小时版，2026-12-20 确认完整看完[六小时版](https://www.youtube.com/watch?v=_uQrJ0TkZlc)。C1 核心关系已获确认，C2 相关官方资料与旧 CLI 的理解反馈单独记录 |
 | 学习者代码带读与操作 | C1 已明确确认理解；2026-10-23 C2 沿六条固定记录带读 list/dict/set、筛选、按工具累计、函数参数与返回、规则变化及缺字段位置，关键代码已补中文注释。三次观看反馈均未说明跟练、修改代码或亲自运行的情况。旧 C2 的代码理解仍待确认 |
 | 助手实现与验证 | [C1 环境与入口证据](../experiments/python-tool-records/artifacts/c1-environment-2026-10-23.json)保留。C2 新增 samples.py、processing.py 并扩展原 cli.py；保存[修改前基线](../experiments/python-tool-records/artifacts/c2-before-2026-10-23.json)与[修改后结果及 9 项检查](../experiments/python-tool-records/artifacts/c2-after-2026-10-23.json)，结果符合预期，无失败重跑 |
-| 实验与模型调用 | C1 创建虚拟环境 1 次、入口成功 2 次；C2 规则修改前后各成功运行入口 1 次，旧 CLI 累计入口成功 4 次；另有环境探测、函数检查、导入及预期错误对照，不将其算成真实工具调用。未安装或运行 pytest，未运行异步实验。C1 由 venv 引导自带 pip，C2 无新增依赖；真实 LLM、Embedding、Judge、脚本模型及 MCP 实验调用均为 0 |
+| 实验与模型调用 | C1 创建虚拟环境 1 次、入口成功 2 次；C2 规则修改前后各成功运行入口 1 次，旧 CLI 累计入口成功 4 次；另有环境探测、函数检查、导入及预期错误对照，不将其算成真实工具调用。旧 CLI 未安装或运行 pytest，也未运行异步实验。Corey 项目的异步验证见下方第七集记录。C1 由 venv 引导自带 pip，C2 无新增依赖；真实 LLM、Embedding、Judge、脚本模型及 MCP 实验调用均为 0 |
 | 实际投入 | 6–9 小时为计划学习量，C1 为 0.5–1 小时、C2 为 1–1.5 小时，均不是实际已用时间。C1 仅有命令组 2026-10-23 09:18:47.876–09:18:50.140（Asia/Shanghai）约 2.264 秒的记录，其余未完整计时。C2 本轮已核实的助手准备与验证区间为同日 09:41:31–09:46:58，5 分 27 秒，包含计划/资料核对、实现、注释与检查；后续归档和学习者阅读未完整计时。前期计划整理与 C1 缺失时段不重置，累计投入仍无法完整核实；不计聊天等待，不迁移其他课程累计。三部 Mosh 视频均未提供实际学习用时，视频时长不计入实际投入 |
 | 待解决问题 | 旧 C2 的理解和 C3–C6 尚未完成的能力可结合 Corey 项目补足，无需重做 CLI。学习投入按实际记录校准，后续项目的版本与 CopilotKit 旧视频适配在进入相应项目时核对 |
-| 唯一下一步 | 结合“只改标题”和“删除作者”两个例子，确认对局部更新和级联删除范围的理解 |
+| 唯一下一步 | 看 [Corey 第七集 0:57–4:26](https://www.youtube.com/watch?v=2JPDt-Jp6fM&t=57s)，结合 `await db.execute(query)` 理解等待数据库时，服务如何处理其他请求 |
 
 ### C1 环境检查、最小入口与首轮带读（2026-10-23）
 
@@ -344,8 +344,20 @@ updated: 2027-01-01
 
 ### Corey FastAPI 第六集重点回顾（2027-01-01）
 
-- 学习者反馈已听完第六集，但听得不仔细，希望明确需要掌握的内容。实际学习用时未知，理解情况待确认。
+- 学习者反馈已听完第六集，但听得不仔细，希望明确需要掌握的内容。实际学习用时未知，当时尚未确认理解。
 - 助手结合[局部更新示例](https://www.youtube.com/watch?v=VyoGAoxQhxM&t=730s)和 12 月 30 日的验证记录，解释本地 `main.py` 的 `update_post_partial()` 如何保留未提交的正文，以及 `schemas.py` 的 `PostUpdate` 如何拒绝显式传入的 `null`。
-- 对照课程的[用户更新](https://www.youtube.com/watch?v=VyoGAoxQhxM&t=1429s)和[级联删除](https://www.youtube.com/watch?v=VyoGAoxQhxM&t=1653s)，讲解用户名和邮箱查重、删除范围与 204 空响应。本地尚未实现用户更新和删除接口。本轮未改博客代码或新增实验调用。
+- 对照课程的[用户更新](https://www.youtube.com/watch?v=VyoGAoxQhxM&t=1429s)和[级联删除](https://www.youtube.com/watch?v=VyoGAoxQhxM&t=1653s)，讲解用户名和邮箱查重、删除范围与 204 空响应。当时本地尚未实现用户更新和删除接口。本轮未改博客代码或新增实验调用。
+
+### Corey FastAPI 第六集已学完（2027-01-01）
+
+- 学习者确认基本理解第六集，委托助手补齐代码、推送并开始第七集。实际学习用时未知。
+- 助手完成[第六集代码和运行说明 `5b17539`](https://github.com/liufeiyuu/fastapi-blog/commit/5b1753929c16e5008a9f8bc7bb9c0875464db0cc)，已核对远端 `main` 提交号。新增游记 PUT、PATCH、DELETE 以及作者 PATCH、DELETE。支持修改头像文件名，创建和更新作者共用数据库查重与冲突处理。
+- 在独立 SQLite 副本里用 TestClient 验证 11 个 API 操作和 4 个网页入口。确认只改标题保留正文，重复用户名或邮箱返回 400 并回滚，头像可加载。删除游记保留作者，删除作者只连带删除其名下两篇游记。删除成功返回 204，重查返回 404。项目原数据库校验值未变。
+
+### Corey FastAPI 第七集开始（2027-01-01）
+
+- 助手参照[第七集源码](https://github.com/CoreyMSchafer/FastAPI-Full-Course/tree/d356b06b410bce61a14e109775df38c5e3808a76)在本地准备了[首页查询示例](https://www.youtube.com/watch?v=2JPDt-Jp6fM&t=884s)，尚未提交。添加 `aiosqlite` 和 SQLAlchemy 异步依赖。首页、`/posts` 和 `GET /api/posts` 共用异步查询，其他数据库接口保留同步实现。代码停在 `main.py` 的 `list_posts()` 中的 `await db.execute(query)`。
+- 在临时库中实测，锁住 SQLite 后，游记列表查询等待期间 `/docs` 先返回 200。释放锁后列表返回 200，包含两篇游记及作者。同步 PATCH 的改动在异步列表和应用重启后均可见。
+- 学习者尚未反馈第七集观看进度和理解情况。本轮用时未完整计时，项目实验未调用模型。
 
 暂停或阶段结束时，将实际证据、双方贡献、用时、调用及唯一下一步写回本节；其他文件通过链接引用。
