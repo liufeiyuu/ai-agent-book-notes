@@ -2,7 +2,7 @@
 title: Stage 5 学习计划：Python 视频入门与项目衔接
 type: plan
 status: in_progress
-updated: 2026-12-30
+updated: 2027-01-01
 ---
 
 # Stage 5 学习计划：Python 视频入门与项目衔接
@@ -150,7 +150,7 @@ updated: 2026-12-30
 
 | 项目 | 当前记录 |
 | --- | --- |
-| 状态 | Stage 5 进行中。学习者已学完 Corey [第一集](https://www.youtube.com/watch?v=7AMjmCTumuo)、[第二集](https://www.youtube.com/watch?v=G4NIB9Rx9Qs)、[第三集](https://www.youtube.com/watch?v=WRjXIA5pMtk)、[第四集](https://www.youtube.com/watch?v=9GHxnttXxrA)和[第五集](https://www.youtube.com/watch?v=NvOV3ig2tGY)。助手已验证并推送前五集代码，第六集从比较 PUT 和 PATCH 开始。C1 已收尾，旧 C2 证据见下方 |
+| 状态 | Stage 5 进行中。学习者已学完 Corey [第一集](https://www.youtube.com/watch?v=7AMjmCTumuo)、[第二集](https://www.youtube.com/watch?v=G4NIB9Rx9Qs)、[第三集](https://www.youtube.com/watch?v=WRjXIA5pMtk)、[第四集](https://www.youtube.com/watch?v=9GHxnttXxrA)和[第五集](https://www.youtube.com/watch?v=NvOV3ig2tGY)。助手已验证并推送前五集代码。学习者已听完[第六集](https://www.youtube.com/watch?v=VyoGAoxQhxM)，正在回顾更新与删除。C1 已收尾，旧 C2 证据见下方 |
 | 仓库组织 | 按 2026-11-09 确认的[仓库组织约定](#仓库组织约定2026-11-09)，Corey 博客项目于 2026-12-20 建仓并转为公开，源码见 [fastapi-blog](https://github.com/liufeiyuu/fastapi-blog)，学习进度继续在此维护 |
 | 前置证据 | [Stage 4 已按约定范围完成](./stage-04-plan.md#执行进度)，直接引用异步、工具边界与评测理解，不重做 |
 | 资料阅读 | 学习者于 2026-11-10 确认学完 Mosh 一小时版，2026-11-16 确认完整看完两小时版，2026-12-20 确认完整看完[六小时版](https://www.youtube.com/watch?v=_uQrJ0TkZlc)。C1 核心关系已获确认，C2 相关官方资料与旧 CLI 的理解反馈单独记录 |
@@ -159,7 +159,7 @@ updated: 2026-12-30
 | 实验与模型调用 | C1 创建虚拟环境 1 次、入口成功 2 次；C2 规则修改前后各成功运行入口 1 次，旧 CLI 累计入口成功 4 次；另有环境探测、函数检查、导入及预期错误对照，不将其算成真实工具调用。未安装或运行 pytest，未运行异步实验。C1 由 venv 引导自带 pip，C2 无新增依赖；真实 LLM、Embedding、Judge、脚本模型及 MCP 实验调用均为 0 |
 | 实际投入 | 6–9 小时为计划学习量，C1 为 0.5–1 小时、C2 为 1–1.5 小时，均不是实际已用时间。C1 仅有命令组 2026-10-23 09:18:47.876–09:18:50.140（Asia/Shanghai）约 2.264 秒的记录，其余未完整计时。C2 本轮已核实的助手准备与验证区间为同日 09:41:31–09:46:58，5 分 27 秒，包含计划/资料核对、实现、注释与检查；后续归档和学习者阅读未完整计时。前期计划整理与 C1 缺失时段不重置，累计投入仍无法完整核实；不计聊天等待，不迁移其他课程累计。三部 Mosh 视频均未提供实际学习用时，视频时长不计入实际投入 |
 | 待解决问题 | 旧 C2 的理解和 C3–C6 尚未完成的能力可结合 Corey 项目补足，无需重做 CLI。学习投入按实际记录校准，后续项目的版本与 CopilotKit 旧视频适配在进入相应项目时核对 |
-| 唯一下一步 | 看 [Corey 第六集](https://www.youtube.com/watch?v=VyoGAoxQhxM)开头到 15:42，观察只发标题时 PUT 为什么返回 422，PATCH 如何保留正文 |
+| 唯一下一步 | 结合“只改标题”和“删除作者”两个例子，确认对局部更新和级联删除范围的理解 |
 
 ### C1 环境检查、最小入口与首轮带读（2026-10-23）
 
@@ -340,6 +340,12 @@ updated: 2026-12-30
 
 - 助手参照[第六集源码](https://github.com/CoreyMSchafer/FastAPI-Full-Course/tree/b5120093192b601cea6825ae2a41e8011336b71b)在本地准备了前 15 分 42 秒的示例，尚未提交。停在 `main.py` 的 `update_post_partial()`，用 `model_dump(exclude_unset=True)` 取出请求中实际传入的字段。
 - 独立副本实测只传标题时，PUT 因缺少正文和作者 ID 返回 422，PATCH 返回 200，正文和作者保持原值。完整 PUT 可更换作者，作者不存在时返回 404。PATCH 显式传 `null` 最初触发 500，调整校验顺序后复测返回 422。项目库中的示例未被测试修改。
-- 学习者尚未反馈第六集观看进度与理解情况。本轮用时未完整计时，项目实验未调用模型。下一步见上表。
+- 当时学习者尚未反馈第六集观看进度与理解情况。本轮用时未完整计时，项目实验未调用模型。下一步见上表。
+
+### Corey FastAPI 第六集重点回顾（2027-01-01）
+
+- 学习者反馈已听完第六集，但听得不仔细，希望明确需要掌握的内容。实际学习用时未知，理解情况待确认。
+- 助手结合[局部更新示例](https://www.youtube.com/watch?v=VyoGAoxQhxM&t=730s)和 12 月 30 日的验证记录，解释本地 `main.py` 的 `update_post_partial()` 如何保留未提交的正文，以及 `schemas.py` 的 `PostUpdate` 如何拒绝显式传入的 `null`。
+- 对照课程的[用户更新](https://www.youtube.com/watch?v=VyoGAoxQhxM&t=1429s)和[级联删除](https://www.youtube.com/watch?v=VyoGAoxQhxM&t=1653s)，讲解用户名和邮箱查重、删除范围与 204 空响应。本地尚未实现用户更新和删除接口。本轮未改博客代码或新增实验调用。
 
 暂停或阶段结束时，将实际证据、双方贡献、用时、调用及唯一下一步写回本节；其他文件通过链接引用。
